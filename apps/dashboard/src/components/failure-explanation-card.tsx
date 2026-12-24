@@ -8,8 +8,19 @@ export function FailureExplanationCard({ items }: { items: FailureExplanationDto
   const [status, setStatus] = useState('');
   if (items.length === 0) return null;
 
+  // One entry per source line: the first explanation is usually the root cause.
+  const groups = new Map<string, FailureExplanationDto[]>();
+  for (const item of items) {
+    const key = `${item.file}:${item.line}`;
+    groups.set(key, [...(groups.get(key) ?? []), item]);
+  }
+  const causes = [...groups.values()].flatMap((group) =>
+    group[0] ? [{ ...group[0], count: group.length }] : [],
+  );
+  const related = (count: number) => (count > 1 ? ` ${count} failed checks point here.` : '');
+
   async function copy() {
-    const text = items
+    const text = causes
       .map((i) => `${i.file}, line ${i.line}: ${i.explanation}\nPractise: ${i.practice}`)
       .join('\n\n');
     try {
@@ -31,11 +42,11 @@ export function FailureExplanationCard({ items }: { items: FailureExplanationDto
         AI draft. Check it before sending. It does not affect the score.
       </p>
       <ul>
-        {items.map((i) => (
+        {causes.map((i) => (
           <li key={`${i.testId}:${i.file}:${i.line}`}>
             <p>{i.explanation}</p>
             <p className={styles.mutedText}>
-              {i.file}, line {i.line}. Practise: {i.practice}
+              {i.file}, line {i.line}. Practise: {i.practice}.{related(i.count)}
             </p>
           </li>
         ))}
