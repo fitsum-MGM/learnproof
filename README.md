@@ -49,6 +49,6 @@ Group explanations by cause, show class-wide common mistakes and support more la
 
 ## More
 
-[Sandbox](docs/sandbox.md) · [Scoring](docs/scoring.md) · [Node CRUD runner](docs/runners/node-crud.md) · [Data model](docs/data-model.md) · [Security](SECURITY.md) · [License](LICENSE) (Apache 2.0)
+[Sandbox](docs/sandbox.md) · [Scoring](docs/scoring.md) · [Node CRUD runner](docs/runners/node-crud.md) · [Data model](docs/data-model.md) · [License](LICENSE) (Apache 2.0)
 
 This is an early release and has not had an independent security review.
