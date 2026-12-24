@@ -19,6 +19,9 @@ export function geminiModel(apiKey: string, model = 'gemini-3.5-flash') {
       candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[];
     };
     const parts = body.candidates?.[0]?.content?.parts ?? [];
-    return parts.filter((p) => !p.thought).map((p) => p.text ?? '').join('');
+    return parts
+      .filter((p) => !p.thought)
+      .map((p) => p.text ?? '')
+      .join('');
   };
 }

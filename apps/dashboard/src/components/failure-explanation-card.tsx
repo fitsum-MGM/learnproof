@@ -40,7 +40,7 @@ export function FailureExplanationCard({ items }: { items: FailureExplanationDto
           </li>
         ))}
       </ul>
-      <button type="button" onClick={copy}>
+      <button type="button" onClick={() => void copy()}>
         Copy for student
       </button>{' '}
       <span role="status">{status}</span>

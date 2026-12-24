@@ -5,9 +5,15 @@ import { geminiModel } from '../apps/worker/src/gemini';
 async function main() {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error('Set GEMINI_API_KEY first');
-  const checks = [{ id: 'create-status', requirement: 'R1', status: 'failed', expected: 201, actual: 200 }];
+  const checks = [
+    { id: 'create-status', requirement: 'R1', status: 'failed', expected: 201, actual: 200 },
+  ];
   const files = [
-    { path: 'index.js', content: "app.post('/person', (req, res) => {\n  people.push(req.body);\n  res.send(req.body);\n});" },
+    {
+      path: 'index.js',
+      content:
+        "app.post('/person', (req, res) => {\n  people.push(req.body);\n  res.send(req.body);\n});",
+    },
   ];
   const call = geminiModel(key, process.env.GEMINI_MODEL);
   const raw = await call(buildPrompt(checks, files), AbortSignal.timeout(30_000));

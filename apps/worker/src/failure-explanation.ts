@@ -18,8 +18,10 @@ export interface Explanation {
   practice: string;
 }
 
-const SENSITIVE = /(^|\/)(\.env[^/]*|.*\.(pem|key)|id_rsa[^/]*|package-lock\.json)$|(^|\/)(node_modules|\.git)\//;
-const SECRET = /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(-----END [A-Z ]*PRIVATE KEY-----|$)|\b(sk-[\w-]{16,}|gh[pousr]_\w{20,}|AIza[\w-]{30,})|((?:api[_-]?key|secret|token|password)\s*[:=]\s*)(['"])[^'"\n]+\4/gi;
+const SENSITIVE =
+  /(^|\/)(\.env[^/]*|.*\.(pem|key)|id_rsa[^/]*|package-lock\.json)$|(^|\/)(node_modules|\.git)\//;
+const SECRET =
+  /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(-----END [A-Z ]*PRIVATE KEY-----|$)|\b(sk-[\w-]{16,}|gh[pousr]_\w{20,}|AIza[\w-]{30,})|((?:api[_-]?key|secret|token|password)\s*[:=]\s*)(['"])[^'"\n]+\4/gi;
 
 export function prepareSources(files: SourceFile[], maxBytes = 40_000): SourceFile[] {
   let used = 0;
@@ -27,7 +29,10 @@ export function prepareSources(files: SourceFile[], maxBytes = 40_000): SourceFi
   for (const f of files) {
     if (SENSITIVE.test(f.path)) continue;
     // Keep the line count stable so citations still point at the right line.
-    const content = f.content.replace(SECRET, (m) => '[REDACTED]' + '\n'.repeat(m.split('\n').length - 1));
+    const content = f.content.replace(
+      SECRET,
+      (m) => '[REDACTED]' + '\n'.repeat(m.split('\n').length - 1),
+    );
     const size = Buffer.byteLength(content);
     if (used + size > maxBytes) continue;
     used += size;
@@ -86,8 +91,11 @@ export async function explainFailures(
   if (checks.length === 0 || sources.length === 0) return [];
   try {
     const signal = AbortSignal.timeout(timeoutMs);
-    const out = validate(await callModel(buildPrompt(checks, sources), signal), checks, sources); console.warn("explainer: kept", out.length); return out;
-  } catch (e) { console.warn("explainer:", String(e));
+    const out = validate(await callModel(buildPrompt(checks, sources), signal), checks, sources);
+    console.warn('explainer: kept', out.length);
+    return out;
+  } catch (e) {
+    console.warn('explainer:', String(e));
     return []; // grading must never fail because of the explainer
   }
 }

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Challenge Auto-Grader Dashboard',
+  title: 'LearnProof Dashboard',
   description: 'Reviewer dashboard for candidate coding challenge submissions',
 };
 
