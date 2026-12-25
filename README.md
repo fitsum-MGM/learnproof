@@ -41,11 +41,17 @@ The dashboard is at `http://localhost:3001`. Without `GEMINI_API_KEY`, grading w
 
 ## Business model (planned)
 
-Free to self-host. A paid hosted version for bootcamps and universities, priced per active student each month, with AI explanations and class insights. Class insights are not built yet, and pricing has not been tested with customers.
+A paid hosted version for bootcamps and universities, priced per active student each month, with AI explanations and class insights. Class insights are not built yet, and pricing has not been tested with customers.
 
 ## Next
 
 Group explanations by cause, show class-wide common mistakes and support more languages.
+
+## Acknowledgments
+
+- Google Gemini API writes the draft explanations.
+- Built with TypeScript, Node.js, Express, Next.js, React, Prisma, PostgreSQL, Redis, BullMQ, Docker, Zod, jose, Helmet, express-rate-limit, Pino, Vitest, Supertest, ESLint, Prettier and tsx.
+- AI assistants, including Claude (Anthropic), helped plan and write code.
 
 ## More
 
